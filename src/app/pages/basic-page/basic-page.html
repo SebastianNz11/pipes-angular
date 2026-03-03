@@ -1,0 +1,74 @@
+<section class="mx-5">
+<h1 class="text-2xl font-bold">Pipes básicos</h1>
+<h3 class="text-xl font-thin">Pipes incluidos en Angular</h3>
+</section>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow">
+  <div class="stat">
+    <div class="stat-title">Lowercase Pipe</div>
+    <div class="stat-value">{{nameUpper() | uppercase}}</div>
+    <div class="stat-desc">{{nameUpper()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Uppercase Pipe</div>
+    <div class="stat-value">{{nameLower() | lowercase}}</div>
+    <div class="stat-desc">↗{{nameLower()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Titlecase Pipe</div>
+    <div class="stat-value">{{fullName() | titlecase}}</div>
+    <div class="stat-desc">{{fullName()}}</div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="stats stats-vertical lg:stats-horizontal shadow">
+  <div class="stat">
+    <div class="stat-title">Date Pipe</div>
+    <div class="stat-value">{{date() | date}}</div>
+    <div class="stat-desc">{{date()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Date | long | GMT</div>
+    <div class="stat-value">{{date() | date: "long" : "GMT-6"}}</div>
+    <div class="stat-desc">↗{{date()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Date short</div>
+    <div class="stat-value">{{date() | date: "short"}}</div>
+    <div class="stat-desc">{{date()}}</div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="stats stats-vertical lg:stats-horizontal shadow">
+  <div class="stat">
+    <div class="stat-title">Date Pipe - día/mes/año</div>
+    <div class="stat-value">{{date() | date: "dd/MM/yyyy"}}</div>
+    <div class="stat-desc">{{date()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Date Pipe - hora - minuto - segudo</div>
+    <div class="stat-value">{{date() | date: "HH:mm:ss"}}</div>
+    <div class="stat-desc">↗{{date()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Date short dia - fecha - mes</div>
+    <div class="stat-value">{{date() | date: "EEEE d,MMMM"}}</div>
+    <div class="stat-desc">{{date()}}</div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<div class="flex flex-row gap-3">
+  <h1 class="text-2xl font-bold">Locale Actual:
+    <span class="badge badge-secondary">{{localService.getLocale}}</span>
+  </h1>
+  <button class="btn btn-secondary" (click)="changeLocal('fr')">Changer in francais</button>
+  <button class="btn btn-secondary" (click)="changeLocal('en')">Changer in english</button>
+  <button class="btn btn-secondary" (click)="changeLocal('es')">Cambiar a español</button>
+</div>
